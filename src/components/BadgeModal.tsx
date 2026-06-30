@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { Modal, FormLayout, Select, TextField } from '@shopify/polaris';
 import type { Badge, BadgeIcon } from '../types';
-import { ALLOWED_ICONS, ICON_LABELS } from '../types';
+import { ALLOWED_ICONS, ICON_LABELS, ICON_DEFAULTS } from '../types';
 import { createBadge, updateBadge } from '../api';
 
 interface BadgeModalProps {
@@ -22,9 +22,10 @@ export default function BadgeModal({ open, badge, onClose, onSaved, onError }: B
 
   useEffect(() => {
     if (open) {
-      setIcon(badge?.icon || 'sparkle');
-      setTitle(badge?.title || '');
-      setDescription(badge?.description || '');
+      const defaultIcon: BadgeIcon = badge?.icon || 'sparkle';
+      setIcon(defaultIcon);
+      setTitle(badge?.title || ICON_DEFAULTS[defaultIcon].title);
+      setDescription(badge?.description || ICON_DEFAULTS[defaultIcon].description);
       setTitleError('');
       setDescError('');
     }
@@ -89,7 +90,16 @@ export default function BadgeModal({ open, badge, onClose, onSaved, onError }: B
     >
       <Modal.Section>
         <FormLayout>
-          <Select label="Icon" options={iconOptions} value={icon} onChange={setIcon} />
+          <Select label="Icon" options={iconOptions} value={icon} onChange={(val) => {
+            setIcon(val);
+            if (!badge) {
+              const defaults = ICON_DEFAULTS[val as BadgeIcon];
+              if (defaults) {
+                setTitle(defaults.title);
+                setDescription(defaults.description);
+              }
+            }
+          }} />
           <TextField
             label="Tiêu đề"
             value={title}

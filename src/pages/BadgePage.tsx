@@ -10,11 +10,13 @@ import {
   Toast,
   BlockStack,
   EmptyState,
+  Text,
 } from '@shopify/polaris';
 import type { Badge } from '../types';
 import { fetchBadges, fetchSettings, reorderBadges, updateSettings, deleteBadge } from '../api';
 import BadgeModal from '../components/BadgeModal';
 import BadgeList from '../components/BadgeList';
+import BadgePreview from '../components/BadgePreview';
 
 const MAX_BADGES = 6;
 
@@ -157,6 +159,15 @@ export default function BadgePage() {
               ) : (
                 <Button onClick={openAddModal}>+ Thêm Badge</Button>
               )}
+            </BlockStack>
+          </Card>
+        </Layout.Section>
+
+        <Layout.Section variant="oneThird">
+          <Card>
+            <BlockStack gap="200">
+              <Text as="h2" variant="headingSm">Preview</Text>
+              <BadgePreview badges={badges} sectionTitle={sectionTitle} />
             </BlockStack>
           </Card>
         </Layout.Section>

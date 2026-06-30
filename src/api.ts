@@ -4,8 +4,7 @@ const BACKEND_URL = import.meta.env.VITE_API_URL || '';
 const API_BASE = `${BACKEND_URL}/api`;
 
 function getUrlParams(): string {
-  const params = new URLSearchParams(window.location.search);
-  return params.get('urlParams') || params.get('shop') || '';
+  return window.location.search.replace(/^\?/, '');
 }
 
 function buildQuery(): string {
